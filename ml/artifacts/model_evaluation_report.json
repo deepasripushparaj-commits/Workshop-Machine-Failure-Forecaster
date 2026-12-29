@@ -1,0 +1,258 @@
+{
+  "evaluation_scheme": "Leave-One-Experiment-Out (3-fold: Set_1, Set_2, Set_3 separated strictly)",
+  "label_definition": "Proxy late-stage degradation label (y=1 for final 15% of snapshots on bearings with documented end-of-test defects per NASA IMS README; y=0 otherwise). NOT exact human-annotated failure initiation timestamps.",
+  "feature_columns": [
+    "rms_ac",
+    "std_dev",
+    "peak_abs",
+    "peak_to_peak",
+    "kurtosis",
+    "skewness",
+    "crest_factor",
+    "shape_factor",
+    "impulse_factor",
+    "clearance_factor",
+    "dominant_freq_hz",
+    "dominant_freq_magnitude",
+    "spectral_energy",
+    "spectral_centroid_hz",
+    "spectral_entropy",
+    "band_energy_low_hz",
+    "band_energy_mid_hz",
+    "band_energy_high_hz",
+    "bpfo_band_energy",
+    "bpfi_band_energy",
+    "bsf_band_energy"
+  ],
+  "total_bearing_snapshots": 37844,
+  "models": {
+    "baseline": {
+      "accuracy": 0.4964,
+      "precision_score": 0.0778,
+      "recall_score": 0.9162,
+      "f1_score": 0.1435,
+      "roc_auc": 0.7304,
+      "pr_auc": 0.0887,
+      "brier_score": 0.5767,
+      "confusion_matrix": [
+        [
+          17190,
+          18912
+        ],
+        [
+          146,
+          1596
+        ]
+      ],
+      "false_alarms_per_day": 57.393,
+      "mean_lead_time_hours": 401.37,
+      "lead_time_details": {
+        "IMS-S1-B3": 276.29,
+        "IMS-S1-B4": 276.29,
+        "IMS-S2-B1": null,
+        "IMS-S3-B3": 651.52
+      },
+      "positive_class_ratio": 0.046,
+      "test_samples": 37844,
+      "model_name": "Usage-Age Baseline (Elapsed Time)",
+      "model_type": "baseline",
+      "model_version": "v1.0",
+      "evaluation_scheme": "Leave-One-Experiment-Out (Set_1 / Set_2 / Set_3)",
+      "label_definition": "Proxy late-stage degradation label (y=1 for final 15% of snapshots on bearings with documented end-of-test defects per NASA IMS README; y=0 otherwise). NOT exact human-annotated failure initiation timestamps.",
+      "is_label_proxy": 1,
+      "train_experiments": "2 experiments per fold (strictly held-out 3rd)",
+      "test_experiments": "Set_1, Set_2, Set_3",
+      "train_samples": 25229,
+      "limitations_text": "Ignores actual vibration measurements completely; flags all long-running healthy bearings identically to degrading ones.",
+      "feature_importances": {
+        "elapsed_hours": 1.0
+      }
+    },
+    "anomaly_isolation_forest": {
+      "accuracy": 0.6679,
+      "precision_score": 0.0902,
+      "recall_score": 0.6843,
+      "f1_score": 0.1594,
+      "roc_auc": 0.7051,
+      "pr_auc": 0.1115,
+      "brier_score": 0.4442,
+      "confusion_matrix": [
+        [
+          24083,
+          12019
+        ],
+        [
+          550,
+          1192
+        ]
+      ],
+      "false_alarms_per_day": 36.474,
+      "mean_lead_time_hours": 529.16,
+      "lead_time_details": {
+        "IMS-S1-B3": 623.34,
+        "IMS-S1-B4": 655.17,
+        "IMS-S2-B1": 65.5,
+        "IMS-S3-B3": 772.63
+      },
+      "positive_class_ratio": 0.046,
+      "test_samples": 37844,
+      "model_name": "Isolation Forest (Anomaly Detection)",
+      "model_type": "anomaly_isolation_forest",
+      "model_version": "v1.0",
+      "evaluation_scheme": "Leave-One-Experiment-Out (Set_1 / Set_2 / Set_3)",
+      "label_definition": "Proxy late-stage degradation label (y=1 for final 15% of snapshots on bearings with documented end-of-test defects per NASA IMS README; y=0 otherwise). NOT exact human-annotated failure initiation timestamps.",
+      "is_label_proxy": 1,
+      "train_experiments": "2 experiments per fold (strictly held-out 3rd)",
+      "test_experiments": "Set_1, Set_2, Set_3",
+      "train_samples": 25229,
+      "limitations_text": "Produces an anomaly score, NOT a confirmed failure probability. Sensitive to operating-regime shifts after experiment pauses.",
+      "feature_importances": {
+        "band_energy_mid_hz": 0.20433,
+        "std_dev": 0.12504,
+        "rms_ac": 0.12397,
+        "dominant_freq_hz": 0.11793,
+        "band_energy_high_hz": 0.08363,
+        "spectral_energy": 0.08196,
+        "peak_to_peak": 0.0464,
+        "band_energy_low_hz": 0.04124,
+        "peak_abs": 0.03112,
+        "kurtosis": 0.02762,
+        "shape_factor": 0.02628,
+        "spectral_entropy": 0.02125,
+        "spectral_centroid_hz": 0.01752,
+        "bpfi_band_energy": 0.01457,
+        "dominant_freq_magnitude": 0.0085,
+        "bpfo_band_energy": 0.00749,
+        "bsf_band_energy": 0.00546,
+        "clearance_factor": 0.0051,
+        "skewness": 0.00437,
+        "impulse_factor": 0.00338,
+        "crest_factor": 0.00284
+      }
+    },
+    "supervised_rf": {
+      "accuracy": 0.9318,
+      "precision_score": 0.3231,
+      "recall_score": 0.4392,
+      "f1_score": 0.3723,
+      "roc_auc": 0.7472,
+      "pr_auc": 0.3515,
+      "brier_score": 0.0515,
+      "confusion_matrix": [
+        [
+          34499,
+          1603
+        ],
+        [
+          977,
+          765
+        ]
+      ],
+      "false_alarms_per_day": 4.865,
+      "mean_lead_time_hours": 209.19,
+      "lead_time_details": {
+        "IMS-S1-B3": 654.5,
+        "IMS-S1-B4": 130.76,
+        "IMS-S2-B1": 25.83,
+        "IMS-S3-B3": 25.67
+      },
+      "positive_class_ratio": 0.046,
+      "test_samples": 37844,
+      "model_name": "Random Forest Classifier",
+      "model_type": "supervised_rf",
+      "model_version": "v1.0",
+      "evaluation_scheme": "Leave-One-Experiment-Out (Set_1 / Set_2 / Set_3)",
+      "label_definition": "Proxy late-stage degradation label (y=1 for final 15% of snapshots on bearings with documented end-of-test defects per NASA IMS README; y=0 otherwise). NOT exact human-annotated failure initiation timestamps.",
+      "is_label_proxy": 1,
+      "train_experiments": "2 experiments per fold (strictly held-out 3rd)",
+      "test_experiments": "Set_1, Set_2, Set_3",
+      "train_samples": 25229,
+      "limitations_text": "Trained on proxy end-of-test labels across only 3 run-to-failure rigs (4 failing bearings). Generalization to different bearing models is unverified.",
+      "feature_importances": {
+        "band_energy_mid_hz": 0.20433,
+        "std_dev": 0.12504,
+        "rms_ac": 0.12397,
+        "dominant_freq_hz": 0.11793,
+        "band_energy_high_hz": 0.08363,
+        "spectral_energy": 0.08196,
+        "peak_to_peak": 0.0464,
+        "band_energy_low_hz": 0.04124,
+        "peak_abs": 0.03112,
+        "kurtosis": 0.02762,
+        "shape_factor": 0.02628,
+        "spectral_entropy": 0.02125,
+        "spectral_centroid_hz": 0.01752,
+        "bpfi_band_energy": 0.01457,
+        "dominant_freq_magnitude": 0.0085,
+        "bpfo_band_energy": 0.00749,
+        "bsf_band_energy": 0.00546,
+        "clearance_factor": 0.0051,
+        "skewness": 0.00437,
+        "impulse_factor": 0.00338,
+        "crest_factor": 0.00284
+      }
+    },
+    "supervised_gb": {
+      "accuracy": 0.9273,
+      "precision_score": 0.3082,
+      "recall_score": 0.4656,
+      "f1_score": 0.3709,
+      "roc_auc": 0.7432,
+      "pr_auc": 0.3472,
+      "brier_score": 0.0614,
+      "confusion_matrix": [
+        [
+          34282,
+          1820
+        ],
+        [
+          931,
+          811
+        ]
+      ],
+      "false_alarms_per_day": 5.523,
+      "mean_lead_time_hours": 209.61,
+      "lead_time_details": {
+        "IMS-S1-B3": 655.34,
+        "IMS-S1-B4": 130.76,
+        "IMS-S2-B1": 26.0,
+        "IMS-S3-B3": 26.33
+      },
+      "positive_class_ratio": 0.046,
+      "test_samples": 37844,
+      "model_name": "Gradient Boosting Classifier",
+      "model_type": "supervised_gb",
+      "model_version": "v1.0",
+      "evaluation_scheme": "Leave-One-Experiment-Out (Set_1 / Set_2 / Set_3)",
+      "label_definition": "Proxy late-stage degradation label (y=1 for final 15% of snapshots on bearings with documented end-of-test defects per NASA IMS README; y=0 otherwise). NOT exact human-annotated failure initiation timestamps.",
+      "is_label_proxy": 1,
+      "train_experiments": "2 experiments per fold (strictly held-out 3rd)",
+      "test_experiments": "Set_1, Set_2, Set_3",
+      "train_samples": 25229,
+      "limitations_text": "Trained on proxy end-of-test labels with sample weighting; can produce overconfident probabilities on unseen fault modes.",
+      "feature_importances": {
+        "band_energy_mid_hz": 0.20433,
+        "std_dev": 0.12504,
+        "rms_ac": 0.12397,
+        "dominant_freq_hz": 0.11793,
+        "band_energy_high_hz": 0.08363,
+        "spectral_energy": 0.08196,
+        "peak_to_peak": 0.0464,
+        "band_energy_low_hz": 0.04124,
+        "peak_abs": 0.03112,
+        "kurtosis": 0.02762,
+        "shape_factor": 0.02628,
+        "spectral_entropy": 0.02125,
+        "spectral_centroid_hz": 0.01752,
+        "bpfi_band_energy": 0.01457,
+        "dominant_freq_magnitude": 0.0085,
+        "bpfo_band_energy": 0.00749,
+        "bsf_band_energy": 0.00546,
+        "clearance_factor": 0.0051,
+        "skewness": 0.00437,
+        "impulse_factor": 0.00338,
+        "crest_factor": 0.00284
+      }
+    }
+  }
+}

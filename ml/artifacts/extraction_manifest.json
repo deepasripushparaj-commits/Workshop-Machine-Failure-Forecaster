@@ -1,0 +1,215 @@
+{
+  "Set_1": {
+    "dataset_name": "NASA IMS Bearing Test Set 1",
+    "experiment_code": "Set_1",
+    "source_archive": "IMS/1st_test.rar",
+    "extracted_subdir": "data/raw/ims_extracted/1st_test",
+    "readme_reference": "IMS/Readme Document for IMS Bearing Data.pdf",
+    "expected_files_readme": 2156,
+    "discovered_files": 2156,
+    "processed_files": 2156,
+    "skipped_files": 0,
+    "error_files": 0,
+    "channels_per_file": 8,
+    "samples_per_file": 20480,
+    "sampling_rate_hz": 20000,
+    "first_timestamp": "2003-10-22 12:06:24",
+    "last_timestamp": "2003-11-25 23:39:56",
+    "wall_clock_span_hours": 827.56,
+    "large_gap_count": 24,
+    "large_gaps_sample": [
+      {
+        "from": "2003-10-23 10:14:13",
+        "to": "2003-10-29 14:39:46",
+        "gap_hours": 148.43
+      },
+      {
+        "from": "2003-10-30 03:39:46",
+        "to": "2003-10-31 00:09:46",
+        "gap_hours": 20.5
+      },
+      {
+        "from": "2003-10-31 10:09:46",
+        "to": "2003-10-31 12:05:51",
+        "gap_hours": 1.93
+      },
+      {
+        "from": "2003-11-01 23:51:44",
+        "to": "2003-11-03 09:53:55",
+        "gap_hours": 34.04
+      },
+      {
+        "from": "2003-11-03 14:21:44",
+        "to": "2003-11-07 14:51:44",
+        "gap_hours": 96.5
+      },
+      {
+        "from": "2003-11-07 22:41:44",
+        "to": "2003-11-08 10:22:19",
+        "gap_hours": 11.68
+      },
+      {
+        "from": "2003-11-09 18:15:58",
+        "to": "2003-11-09 22:02:15",
+        "gap_hours": 3.77
+      },
+      {
+        "from": "2003-11-10 16:25:58",
+        "to": "2003-11-14 11:02:17",
+        "gap_hours": 90.61
+      },
+      {
+        "from": "2003-11-14 17:12:17",
+        "to": "2003-11-14 17:52:14",
+        "gap_hours": 0.67
+      },
+      {
+        "from": "2003-11-16 20:28:46",
+        "to": "2003-11-17 10:18:56",
+        "gap_hours": 13.84
+      },
+      {
+        "from": "2003-11-18 19:12:30",
+        "to": "2003-11-19 09:06:09",
+        "gap_hours": 13.89
+      },
+      {
+        "from": "2003-11-19 09:22:30",
+        "to": "2003-11-19 11:04:17",
+        "gap_hours": 1.7
+      },
+      {
+        "from": "2003-11-19 22:16:07",
+        "to": "2003-11-20 11:50:35",
+        "gap_hours": 13.57
+      },
+      {
+        "from": "2003-11-20 20:39:03",
+        "to": "2003-11-20 23:40:19",
+        "gap_hours": 3.02
+      },
+      {
+        "from": "2003-11-21 08:14:03",
+        "to": "2003-11-21 10:29:21",
+        "gap_hours": 2.25
+      }
+    ],
+    "feature_rows_written": 17248,
+    "total_nan_values": 0,
+    "total_inf_values": 0,
+    "output_csv": "data/processed/ims_set_1_features.csv",
+    "discrepancies": [
+      "README describes '1-second snapshots' with '20,480 points' at '20 kHz' (20,480 / 20,000 = 1.024 s)."
+    ],
+    "unavailable_fields": [
+      "temperature_c (thermocouples appear in Figure 1 schematic, but no temperature data is included in the ASCII files)",
+      "measured_load_n / dynamic radial load readings (only constant nominal 6,000 lbs spring load is stated in README)",
+      "measured_rpm / tachometer signal (only constant nominal 2,000 RPM is stated in README)",
+      "continuous operating_hours (multi-hour/multi-day gaps exist when the rig resumed next working day; only snapshot wall-clock intervals are recorded)",
+      "maintenance_records / lubrication logs / repair timestamps (none provided by NASA IMS)",
+      "explicit_failure_timestamp (README describes only end-of-test defects, not exact defect initiation timestamps)",
+      "accelerometer engineering unit calibration (raw ASCII values lack explicit g-vs-V conversion header in files)"
+    ],
+    "errors_sample": [],
+    "elapsed_seconds": 421.0
+  },
+  "Set_2": {
+    "dataset_name": "NASA IMS Bearing Test Set 2",
+    "experiment_code": "Set_2",
+    "source_archive": "IMS/2nd_test.rar",
+    "extracted_subdir": "data/raw/ims_extracted/2nd_test",
+    "readme_reference": "IMS/Readme Document for IMS Bearing Data.pdf",
+    "expected_files_readme": 984,
+    "discovered_files": 984,
+    "processed_files": 984,
+    "skipped_files": 0,
+    "error_files": 0,
+    "channels_per_file": 4,
+    "samples_per_file": 20480,
+    "sampling_rate_hz": 20000,
+    "first_timestamp": "2004-02-12 10:32:39",
+    "last_timestamp": "2004-02-19 06:22:39",
+    "wall_clock_span_hours": 163.83,
+    "large_gap_count": 0,
+    "large_gaps_sample": [],
+    "feature_rows_written": 3936,
+    "total_nan_values": 0,
+    "total_inf_values": 0,
+    "output_csv": "data/processed/ims_set_2_features.csv",
+    "discrepancies": [
+      "README describes '1-second snapshots' with '20,480 points' at '20 kHz' (20,480 / 20,000 = 1.024 s)."
+    ],
+    "unavailable_fields": [
+      "temperature_c (thermocouples appear in Figure 1 schematic, but no temperature data is included in the ASCII files)",
+      "measured_load_n / dynamic radial load readings (only constant nominal 6,000 lbs spring load is stated in README)",
+      "measured_rpm / tachometer signal (only constant nominal 2,000 RPM is stated in README)",
+      "continuous operating_hours (multi-hour/multi-day gaps exist when the rig resumed next working day; only snapshot wall-clock intervals are recorded)",
+      "maintenance_records / lubrication logs / repair timestamps (none provided by NASA IMS)",
+      "explicit_failure_timestamp (README describes only end-of-test defects, not exact defect initiation timestamps)",
+      "accelerometer engineering unit calibration (raw ASCII values lack explicit g-vs-V conversion header in files)"
+    ],
+    "errors_sample": [],
+    "elapsed_seconds": 102.5
+  },
+  "Set_3": {
+    "dataset_name": "NASA IMS Bearing Test Set 3",
+    "experiment_code": "Set_3",
+    "source_archive": "IMS/3rd_test.rar",
+    "extracted_subdir": "data/raw/ims_extracted/4th_test/txt",
+    "readme_reference": "IMS/Readme Document for IMS Bearing Data.pdf",
+    "expected_files_readme": 4448,
+    "discovered_files": 6324,
+    "processed_files": 6324,
+    "skipped_files": 0,
+    "error_files": 0,
+    "channels_per_file": 4,
+    "samples_per_file": 20480,
+    "sampling_rate_hz": 20000,
+    "first_timestamp": "2004-03-04 09:27:46",
+    "last_timestamp": "2004-04-18 02:42:55",
+    "wall_clock_span_hours": 1073.25,
+    "large_gap_count": 4,
+    "large_gaps_sample": [
+      {
+        "from": "2004-03-15 07:32:46",
+        "to": "2004-03-15 12:02:57",
+        "gap_hours": 4.5
+      },
+      {
+        "from": "2004-03-19 03:05:20",
+        "to": "2004-03-19 10:37:17",
+        "gap_hours": 7.53
+      },
+      {
+        "from": "2004-04-04 01:51:57",
+        "to": "2004-04-04 03:01:57",
+        "gap_hours": 1.17
+      },
+      {
+        "from": "2004-04-15 03:01:57",
+        "to": "2004-04-15 10:21:53",
+        "gap_hours": 7.33
+      }
+    ],
+    "feature_rows_written": 25296,
+    "total_nan_values": 0,
+    "total_inf_values": 0,
+    "output_csv": "data/processed/ims_set_3_features.csv",
+    "discrepancies": [
+      "Archive contains 6324 timestamped files, whereas README states 4448.",
+      "3rd_test.rar extracts internally to '4th_test/txt/' and spans through 2004-04-18 02:42:55 (README states April 4, 2004 19:01:57). All real files are preserved and ingested honestly.",
+      "README describes '1-second snapshots' with '20,480 points' at '20 kHz' (20,480 / 20,000 = 1.024 s)."
+    ],
+    "unavailable_fields": [
+      "temperature_c (thermocouples appear in Figure 1 schematic, but no temperature data is included in the ASCII files)",
+      "measured_load_n / dynamic radial load readings (only constant nominal 6,000 lbs spring load is stated in README)",
+      "measured_rpm / tachometer signal (only constant nominal 2,000 RPM is stated in README)",
+      "continuous operating_hours (multi-hour/multi-day gaps exist when the rig resumed next working day; only snapshot wall-clock intervals are recorded)",
+      "maintenance_records / lubrication logs / repair timestamps (none provided by NASA IMS)",
+      "explicit_failure_timestamp (README describes only end-of-test defects, not exact defect initiation timestamps)",
+      "accelerometer engineering unit calibration (raw ASCII values lack explicit g-vs-V conversion header in files)"
+    ],
+    "errors_sample": [],
+    "elapsed_seconds": 81.5
+  }
+}

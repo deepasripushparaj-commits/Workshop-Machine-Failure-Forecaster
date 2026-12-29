@@ -1,0 +1,60 @@
+# ==========================================================
+# Workshop Machine Failure Forecaster (ML-10) - .gitignore
+# Keep large raw NASA IMS datasets and secrets out of Git.
+# ==========================================================
+
+# Original NASA IMS archives & extracted raw vibration files
+IMS/
+__MACOSX/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.parquet
+data/processed/*.csv
+data/processed/*.npz
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Trained ML artifacts (reproducible via ml/train_models.py)
+# Note: keep small summary JSON metrics if desired, ignore large binaries
+ml/models/*.joblib
+ml/models/*.pkl
+
+# Node / React frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Generated user reports
+reports/exports/*.pdf
+reports/exports/*.xlsx
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+!ml/models/model_bundle.joblib
+
+# Local development tool files
+.github/
