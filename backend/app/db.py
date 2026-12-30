@@ -34,18 +34,23 @@ def get_driver_name() -> str:
 def get_connection():
     """Open a fresh MySQL 8 connection using Flask config."""
     cfg = current_app.config
+    timeout = int(cfg.get("DB_CONNECT_TIMEOUT", 10))
+    ssl_ca = (cfg.get("DB_SSL_CA") or "").strip()
     if HAS_MYSQL_CONNECTOR:
-        return mysql.connector.connect(
+        kwargs = dict(
             host=cfg["DB_HOST"],
             port=cfg["DB_PORT"],
             user=cfg["DB_USER"],
             password=cfg["DB_PASSWORD"],
             database=cfg["DB_NAME"],
             autocommit=False,
-            connection_timeout=5,
+            connection_timeout=timeout,
         )
+        if ssl_ca:
+            kwargs["ssl_ca"] = ssl_ca
+        return mysql.connector.connect(**kwargs)
     if HAS_PYMYSQL:
-        return pymysql.connect(
+        kwargs = dict(
             host=cfg["DB_HOST"],
             port=cfg["DB_PORT"],
             user=cfg["DB_USER"],
@@ -53,9 +58,12 @@ def get_connection():
             database=cfg["DB_NAME"],
             autocommit=False,
             charset="utf8mb4",
-            connect_timeout=5,
+            connect_timeout=timeout,
             cursorclass=pymysql.cursors.DictCursor,
         )
+        if ssl_ca:
+            kwargs["ssl"] = {"ca": ssl_ca}
+        return pymysql.connect(**kwargs)
     raise RuntimeError("No MySQL driver installed.")
 
 

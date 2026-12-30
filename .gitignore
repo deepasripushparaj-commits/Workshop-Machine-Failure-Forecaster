@@ -58,3 +58,5 @@ desktop.ini
 
 # Local development tool files
 .github/
+.vercel/
+.railway/

@@ -4,15 +4,16 @@ Flask-Cors==4.0.2
 Flask-JWT-Extended==4.6.0
 Werkzeug==3.1.8
 python-dotenv==1.0.1
-mysql-connector-python>=8.4.0
 PyMySQL==1.2.0
-numpy>=2.0.0
-pandas>=2.2.0
-scipy>=1.14.0
-scikit-learn>=1.5.0
-joblib>=1.4.0
+cryptography>=42.0.0
+numpy==2.4.6
+pandas>=2.2.0,<4.0
+scipy==1.17.1
+scikit-learn==1.9.0
+joblib==1.5.3
 reportlab==4.2.5
-openpyxl==3.1.5
-matplotlib>=3.9.0
 gunicorn>=22.0.0
 pytest>=8.3.0
+# Optional offline-only dependencies (not needed by Flask runtime):
+# matplotlib>=3.9.0 (used only by ml/eda.py and ml/train_models.py)
+# mysql-connector-python>=8.4.0 (optional alternative driver to PyMySQL)

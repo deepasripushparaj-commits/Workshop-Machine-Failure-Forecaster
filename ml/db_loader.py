@@ -40,11 +40,32 @@ load_dotenv(PROJECT_ROOT / "backend" / ".env")
 
 def get_mysql_connection():
     """Connect to MySQL using mysql-connector-python if installed, else PyMySQL."""
-    host = os.getenv("DB_HOST", "127.0.0.1")
-    port = int(os.getenv("DB_PORT", "3306"))
-    user = os.getenv("DB_USER", "root")
-    password = os.getenv("DB_PASSWORD", "")
-    database = os.getenv("DB_NAME", "workshop_machine_db")
+    from urllib.parse import unquote, urlparse
+
+    raw_url = (os.getenv("MYSQL_URL") or os.getenv("DATABASE_URL") or "").strip()
+    url_cfg: dict[str, object] = {}
+    if raw_url and raw_url.lower().startswith(("mysql://", "mysql+pymysql://")):
+        parsed = urlparse(raw_url)
+        if parsed.hostname:
+            url_cfg["host"] = parsed.hostname
+        if parsed.port:
+            url_cfg["port"] = int(parsed.port)
+        if parsed.username:
+            url_cfg["user"] = unquote(parsed.username)
+        if parsed.password is not None:
+            url_cfg["password"] = unquote(parsed.password)
+        if parsed.path and parsed.path.lstrip("/"):
+            url_cfg["database"] = unquote(parsed.path.lstrip("/"))
+
+    host = os.getenv("DB_HOST") or os.getenv("MYSQLHOST") or str(url_cfg.get("host") or "127.0.0.1")
+    port = int(os.getenv("DB_PORT") or os.getenv("MYSQLPORT") or url_cfg.get("port") or 3306)
+    user = os.getenv("DB_USER") or os.getenv("MYSQLUSER") or str(url_cfg.get("user") or "root")
+    password = os.getenv("DB_PASSWORD")
+    if password is None:
+        password = os.getenv("MYSQLPASSWORD")
+    if password is None:
+        password = str(url_cfg.get("password") or "")
+    database = os.getenv("DB_NAME") or os.getenv("MYSQLDATABASE") or str(url_cfg.get("database") or "workshop_machine_db")
 
     try:
         import mysql.connector  # type: ignore

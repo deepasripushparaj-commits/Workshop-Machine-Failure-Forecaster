@@ -1,0 +1,25 @@
+# Exclude large local raw datasets, node builds, secrets, and git history from Railway builds
+.git/
+.github/
+.pytest_cache/
+.venv/
+venv/
+env/
+__MACOSX/
+IMS/
+data/raw/
+data/processed/
+frontend/
+reports/exports/*.pdf
+reports/exports/*.xlsx
+backend/.env
+backend/.env.*
+.env
+.env.*
+.vercel/
+.railway/
+**/__pycache__/
+**/*.py[cod]
+*.log
+.vscode/
+.idea/
